@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 
 typedef struct Tree {
     int value;
@@ -47,15 +48,53 @@ tree *searchNode(tree *r, int v){
     }
     return taux;
 }
+void preOrder(tree *t)
+{
+    if (t==NULL) return;
+    printf ("%d ", t->value);
+    preOrder (t->left);
+    preOrder (t->right);
+}
+
+void inOrder (tree *t)
+{
+    if (t==NULL) return;
+    inOrder (t->left);
+    printf ("%d ", t->value);
+    inOrder (t->right);
+}
+
+void posOrder (tree *t)
+{
+    if (t==NULL) return;
+    posOrder (t->left);
+    posOrder (t->right);
+    printf ("%d ", t->value);
+}
 
 int main(){
     tree *root=NULL;
-   root=insertNode(root,50);
-   root=insertNode(root,30);    
-   root=insertNode(root,70);    
-   tree *node= searchNode (root,30);
+    int qtnode;
+    srand(time(NULL));
+    printf("Numero de nós: ");
+    scanf("%d",&qtnode);
+    for (int i=1;i<=qtnode;i++){
+        int v=rand()%1000+1;
+        root = insertNode(root, v);
+    }
+    preOrder(root);
+    inOrder(root);
+   int key;
+   printf("Valor a buscar: ");
+   scanf("%d",&key);
+   while(key>0){
+       tree *node= searchNode (root,key);
    if (node!=NULL){
-       printf ("Elemento %d encontrado\n", node->value);
+       printf ("Elemento %d encontrado\n", key);
+   } else{
+       printf("Elemento nao encontrado. Tente novamente: %d\n", key);
+       scanf("%d",&key);
    }
    return 0;
+}
 }
